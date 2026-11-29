@@ -173,7 +173,7 @@ It also provides practical experience with JavaScript DOM manipulation, Canvas r
 
 **Your Name**
 
-Front-End Development Project
+Shashank
 
 ## 📄 License
 
