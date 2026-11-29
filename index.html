@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Studio Pro</title>
+
+    <style>
+        :root {
+            --bg: #090d12;
+            --panel: #121923;
+            --panel2: #0c131b;
+            --border: #253342;
+            --text: #e9f0f7;
+            --muted: #93a4b5;
+            --accent: #68e4b0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, #16242c, transparent 40%),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .app {
+            max-width: 1450px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #68e4b0, #7caaff);
+            color: #07110c;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .brand p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .privacy {
+            color: #9de6bd;
+            background: #11251b;
+            border: 1px solid #28533d;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        /* UPLOAD */
+
+        .upload-section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 15px;
+            margin-bottom: 17px;
+        }
+
+        .drop-area {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--panel2);
+            border: 1px dashed #526577;
+            border-radius: 13px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .drop-area.dragover {
+            border-color: var(--accent);
+            background: #14281f;
+        }
+
+        .upload-icon {
+            font-size: 35px;
+        }
+
+        .upload-info {
+            min-width: 0;
+        }
+
+        .upload-info strong {
+            display: block;
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+
+        .upload-info small {
+            color: var(--muted);
+        }
+
+        .upload-buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 15px;
+            background: #1a2531;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #07140d;
+            border-color: transparent;
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            gap: 17px;
+        }
+
+        /* SETTINGS */
+
+        .sidebar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 17px;
+            height: fit-content;
+        }
+
+        .section-title {
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin: 0 0 15px;
+        }
+
+        .control {
+            margin-bottom: 17px;
+        }
+
+        .control label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            color: var(--accent);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            background: #0b1118;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 9px;
+        }
+
+        .small-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #24303c;
+            font-size: 13px;
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 17px;
+            height: 17px;
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* PREVIEW */
+
+        .workspace {
+            min-width: 0;
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            background: #101720;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .tab {
+            background: transparent;
+            border: 0;
+            color: #9eafbf;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .tab.active {
+            background: #293746;
+            color: white;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .badge {
+            color: var(--muted);
+            background: #202b36;
+            border-radius: 30px;
+            padding: 5px 9px;
+            font-size: 10px;
+        }
+
+        .photo-stage,
+        .ascii-stage {
+            height: 65vh;
+            min-height: 380px;
+            background: #05080b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+        }
+
+        .photo-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+
+        .empty {
+            color: #6e8091;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .empty .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .ascii-stage {
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding: 12px;
+        }
+
+        .ascii-stage pre {
+            margin: 0;
+            font-family: Consolas, "Courier New", monospace;
+            line-height: 0.85;
+            letter-spacing: 0;
+            white-space: pre;
+            min-width: max-content;
+        }
+
+        .ascii-stage.empty {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ascii-stage.empty pre {
+            min-width: 0;
+            white-space: normal;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            font-size: 14px;
+            color: #6e8091;
+        }
+
+        .footer {
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 3px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1050px) {
+            .main {
+                grid-template-columns: 250px 1fr;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-stage,
+            .ascii-stage {
+                height: 50vh;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .app {
+                padding: 13px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .main {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+
+            .workspace {
+                order: 1;
+            }
+
+            .photo-stage,
+            .ascii-stage {
+                height: 45vh;
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- HEADER -->
+
+        <header class="header">
+            <div class="brand">
+                <div class="logo">A</div>
+
+                <div>
+                    <h1>ASCII Studio Pro</h1>
+                    <p>Transform your photos into detailed text artwork</p>
+                </div>
+            </div>
+
+            <div class="privacy">
+                ● Private · Processed on your device
+            </div>
+        </header>
+
+        <!-- UPLOAD SECTION -->
+
+        <section class="upload-section">
+
+            <div class="drop-area" id="dropArea">
+
+                <div class="upload-icon">📷</div>
+
+                <div class="upload-info">
+                    <strong id="fileName">No photo selected</strong>
+
+                    <small id="fileInfo">
+                        Upload a photo to create your ASCII artwork.
+                        JPG, PNG, WebP supported.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="upload-buttons">
+
+                <input type="file" id="fileInput" accept="image/*" hidden>
+
+                <button class="btn primary" id="chooseBtn">
+                    ＋ Choose Photo
+                </button>
+
+                <button class="btn" id="resetBtn">
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- MAIN -->
+
+        <div class="main">
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+
+                <h2 class="section-title">ASCII Detail</h2>
+
+                <div class="control">
+
+                    <label>
+                        Character Width
+                        <span class="value" id="widthValue">240</span>
+                    </label>
+
+                    <input type="range" id="width" min="80" max="360" step="10" value="240">
+
+                    <p class="small-note">
+                        Higher width preserves more facial details.
+                    </p>
+
+                </div>
+
+                <div class="control">
+
+                    <label>Character Palette</label>
+
+                    <select id="palette">
+
+                        <option value="ultra">Ultra Detail</option>
+                        <option value="classic">Classic</option>
+                        <option value="blocks">Block Shades</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="binary">Binary</option>
+                        <option value="custom">Custom</option>
+
+                    </select>
+
+                </div>
+
+                <div class="control" id="customControl" style="display:none">
+
+                    <label>Custom Characters (dark → light)</label>
+
+                    <input type="text" id="customChars" value="@%#*+=-:. ">
+
+                </div>
+
+                <div class="control">
+
+                    <label>Color Mode</label>
+
+                    <select id="colorMode">
+
+                        <option value="mono">Monochrome</option>
+                        <option value="original">Original Photo Colors</option>
+                        <option value="green">Terminal Green</option>
+
+                    </select>
+
+                </div>
+
+                <hr style="border-color:var(--border)">
+
+                <h2 class="section-title">Image Enhancement</h2>
+
+                <div class="control">
+
+                    <label>
+                        Brightness
+                        <span class="value" id="brightnessValue">0</span>
+                    </label>
+
+                    <input type="range" id="brightness" min="-80" max="80" value="0">
+
+                </div>
+
+                <div class="control">
+
+                    <label>
+                        Contrast
+                        <span class="value" id="contrastValue">1.20</span>
+                    </label>
+
+                    <input type="range" id="contrast" min="0.50" max="2.50" step="0.05" value="1.20">
+
+                </div>
+
+                <div class="control">
+
+                    <label>
+                        Sharpness
+                        <span class="value" id="sharpnessValue">0</span>
+                    </label>
+
+                    <input type="range" id="sharpness" min="0" max="2" step="0.25" value="0">
+
+                    <p class="small-note">
+                        Sharpness improves edges and facial definition.
+                    </p>
+
+                </div>
+
+                <hr style="border-color:var(--border)">
+
+                <h2 class="section-title">Display Settings</h2>
+
+                <div class="control">
+
+                    <label>
+                        Character Size
+                        <span class="value" id="fontValue">5 px</span>
+                    </label>
+
+                    <input type="range" id="fontSize" min="3" max="10" value="5">
+
+                </div>
+
+                <div class="toggle-row">
+
+                    <span>Invert Brightness</span>
+
+                    <input type="checkbox" id="invert">
+
+                </div>
+
+                <div class="toggle-row">
+
+                    <span>Colored Characters</span>
+
+                    <input type="checkbox" id="colored" checked>
+
+                </div>
+
+                <hr style="border-color:var(--border)">
+
+                <h2 class="section-title">Export Artwork</h2>
+
+                <div class="two">
+
+                    <button class="btn" id="copyBtn">
+                        Copy ASCII
+                    </button>
+
+                    <button class="btn" id="txtBtn">
+                        Download TXT
+                    </button>
+
+                </div>
+
+                <button class="btn" id="pngBtn" style="width:100%;margin-top:10px">
+                    Download PNG
+                </button>
+
+                <p class="small-note">
+                    Your photo is never uploaded to a server.
+                </p>
+
+            </aside>
+
+            <!-- WORKSPACE -->
+
+            <section class="workspace">
+
+                <div class="workspace-header">
+
+                    <div class="tabs">
+
+                        <button class="tab active" data-view="split">
+                            Split View
+                        </button>
+
+                        <button class="tab" data-view="ascii">
+                            ASCII Only
+                        </button>
+
+                        <button class="tab" data-view="photo">
+                            Photo Only
+                        </button>
+
+                    </div>
+
+                    <span class="small-note" id="status">
+                        Waiting for photo
+                    </span>
+
+                </div>
+
+                <div class="preview-grid" id="previewGrid">
+
+                    <!-- ORIGINAL PHOTO -->
+
+                    <div class="card" id="photoCard">
+
+                        <div class="card-header">
+
+                            <h3>Original Photo</h3>
+
+                            <span class="badge">SOURCE</span>
+
+                        </div>
+
+                        <div class="photo-stage" id="photoStage">
+
+                            <div class="empty" id="photoEmpty">
+
+                                <div class="icon">🖼️</div>
+
+                                <strong>Your photo will appear here</strong>
+
+                                <p>Select an image to begin.</p>
+
+                            </div>
+
+                            <img id="previewImage" alt="Uploaded photo preview">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ASCII OUTPUT -->
+
+                    <div class="card" id="asciiCard">
+
+                        <div class="card-header">
+
+                            <h3>ASCII Artwork</h3>
+
+                            <span class="badge">GENERATED</span>
+
+                        </div>
+
+                        <div class="ascii-stage empty" id="asciiStage">
+
+                            <pre id="asciiOutput">
+Your ASCII artwork
+will appear here.
+                </pre>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="footer">
+
+                    <span>ASCII Studio Pro</span>
+
+                    <span>HTML · CSS · JavaScript · Canvas</span>
+
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+
+        /* =====================================
+           ELEMENTS
+        ===================================== */
+
+        const $ = id => document.getElementById(id);
+
+        const fileInput = $("fileInput");
+        const previewImage = $("previewImage");
+        const asciiOutput = $("asciiOutput");
+        const asciiStage = $("asciiStage");
+        const photoEmpty = $("photoEmpty");
+        const dropArea = $("dropArea");
+
+        let currentImage = null;
+        let currentFile = null;
+        let asciiText = "";
+        let colorData = [];
+        let currentView = "split";
+        let renderTimer = null;
+
+
+        /* =====================================
+           CHARACTER PALETTES
+           Dark → Light
+        ===================================== */
+
+        const palettes = {
+
+            ultra:
+                "@#W$9876543210?!abc;:+=-,._ ",
+
+            classic:
+                "@%#*+=-:. ",
+
+            blocks:
+                "█▓▒░ ",
+
+            minimal:
+                "#*:. ",
+
+            binary:
+                "10 "
+
+        };
+
+
+        /* =====================================
+           UPLOAD
+        ===================================== */
+
+        $("chooseBtn").onclick = () => {
+            fileInput.click();
+        };
+
+        fileInput.onchange = event => {
+            const file = event.target.files[0];
+
+            if (file) loadPhoto(file);
+        };
+
+
+        function loadPhoto(file) {
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image.");
+                return;
+            }
+
+            currentFile = file;
+
+            const reader = new FileReader();
+
+            reader.onload = event => {
+
+                const img = new Image();
+
+                img.onload = () => {
+
+                    currentImage = img;
+
+                    previewImage.src = event.target.result;
+                    previewImage.style.display = "block";
+                    photoEmpty.style.display = "none";
+
+                    $("fileName").textContent = file.name;
+
+                    $("fileInfo").textContent =
+                        `${img.naturalWidth} × ${img.naturalHeight} px · ` +
+                        `${(file.size / 1024).toFixed(1)} KB`;
+
+                    $("status").textContent = "Photo loaded successfully";
+
+                    renderASCII();
+
+                };
+
+                img.onerror = () => {
+                    alert("Unable to load this image.");
+                };
+
+                img.src = event.target.result;
+
+            };
+
+            reader.readAsDataURL(file);
+
+        }
+
+
+        /* =====================================
+           DRAG AND DROP
+        ===================================== */
+
+        dropArea.addEventListener("dragover", event => {
+
+            event.preventDefault();
+
+            dropArea.classList.add("dragover");
+
+        });
+
+        dropArea.addEventListener("dragleave", () => {
+
+            dropArea.classList.remove("dragover");
+
+        });
+
+        dropArea.addEventListener("drop", event => {
+
+            event.preventDefault();
+
+            dropArea.classList.remove("dragover");
+
+            const file = event.dataTransfer.files[0];
+
+            if (file) loadPhoto(file);
+
+        });
+
+
+        /* =====================================
+           IMAGE PROCESSING
+        ===================================== */
+
+        function renderASCII() {
+
+            if (!currentImage) return;
+
+            $("status").textContent = "Rendering...";
+
+            clearTimeout(renderTimer);
+
+            renderTimer = setTimeout(() => {
+
+                createASCII();
+
+                $("status").textContent = "Rendering complete";
+
+            }, 30);
+
+        }
+
+
+        function createASCII() {
+
+            const width = Number($("width").value);
+
+            const aspect =
+                currentImage.naturalHeight /
+                currentImage.naturalWidth;
+
+            // Text characters are taller than they are wide.
+            // This correction keeps the image proportions recognizable.
+            const height = Math.max(
+                1,
+                Math.floor(width * aspect * 0.48)
+            );
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d", {
+                willReadFrequently: true
+            });
+
+            ctx.drawImage(currentImage, 0, 0, width, height);
+
+            let imageData = ctx.getImageData(
+                0, 0, width, height
+            );
+
+            let pixels = imageData.data;
+
+            const brightness = Number($("brightness").value);
+            const contrast = Number($("contrast").value);
+            const sharpness = Number($("sharpness").value);
+
+            /* =================================
+               SHARPENING
+            ================================= */
+
+            if (sharpness > 0) {
+
+                const original = new Uint8ClampedArray(pixels);
+
+                for (let y = 1; y < height - 1; y++) {
+
+                    for (let x = 1; x < width - 1; x++) {
+
+                        const i = (y * width + x) * 4;
+
+                        for (let c = 0; c < 3; c++) {
+
+                            const top =
+                                original[((y - 1) * width + x) * 4 + c];
+
+                            const bottom =
+                                original[((y + 1) * width + x) * 4 + c];
+
+                            const left =
+                                original[(y * width + x - 1) * 4 + c];
+
+                            const right =
+                                original[(y * width + x + 1) * 4 + c];
+
+                            const center = original[i + c];
+
+                            const average =
+                                (top + bottom + left + right) / 4;
+
+                            const enhanced =
+                                center + (center - average) * sharpness;
+
+                            pixels[i + c] = Math.max(
+                                0,
+                                Math.min(255, enhanced)
+                            );
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+
+            /* =================================
+               BRIGHTNESS & CONTRAST
+            ================================= */
+
+            for (let i = 0; i < pixels.length; i += 4) {
+
+                for (let c = 0; c < 3; c++) {
+
+                    let value = pixels[i + c];
+
+                    value = (value - 128) * contrast + 128;
+
+                    value += brightness;
+
+                    pixels[i + c] = Math.max(
+                        0,
+                        Math.min(255, value)
+                    );
+
+                }
+
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+
+            /* =================================
+               ASCII CONVERSION
+            ================================= */
+
+            const paletteName = $("palette").value;
+
+            let chars = palettes[paletteName];
+
+            if (paletteName === "custom") {
+                chars = $("customChars").value || "@#*:. ";
+            }
+
+            const invert = $("invert").checked;
+            const mode = $("colorMode").value;
+            const colored = $("colored").checked;
+
+            let text = "";
+            let html = "";
+
+            colorData = [];
+
+            for (let y = 0; y < height; y++) {
+
+                for (let x = 0; x < width; x++) {
+
+                    const i = (y * width + x) * 4;
+
+                    const r = pixels[i];
+                    const g = pixels[i + 1];
+                    const b = pixels[i + 2];
+
+                    // Perceptual brightness
+                    let luminance =
+                        (0.2126 * r +
+                            0.7152 * g +
+                            0.0722 * b) / 255;
+
+                    if (invert) {
+                        luminance = 1 - luminance;
+                    }
+
+                    // Map brightness to character index
+                    const index = Math.min(
+                        chars.length - 1,
+                        Math.floor(
+                            (1 - luminance) * (chars.length - 1)
+                        )
+                    );
+
+                    const character = chars[index] || " ";
+
+                    text += character;
+
+                    colorData.push({
+                        character,
+                        r,
+                        g,
+                        b
+                    });
+
+                    if (character === " ") {
+
+                        html += " ";
+
+                    } else if (mode === "original" && colored) {
+
+                        html += `<span style="color:rgb(${r},${g},${b})">${escapeHTML(character)}</span>`;
+
+                    } else if (mode === "green") {
+
+                        html += `<span style="color:#69f0a9">${escapeHTML(character)}</span>`;
+
+                    } else {
+
+                        html += escapeHTML(character);
+
+                    }
+
+                }
+
+                text += "\n";
+                html += "\n";
+
+            }
+
+            asciiText = text;
+
+            asciiOutput.innerHTML = html;
+
+            asciiOutput.style.fontSize =
+                $("fontSize").value + "px";
+
+            asciiStage.classList.remove("empty");
+
+        }
+
+
+        /* =====================================
+           HTML ESCAPING
+        ===================================== */
+
+        function escapeHTML(character) {
+
+            return character.replace(/[&<>"']/g, char => {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+
+            });
+
+        }
+
+
+        /* =====================================
+           CONTROL EVENTS
+        ===================================== */
+
+        $("width").oninput = () => {
+
+            $("widthValue").textContent = $("width").value;
+
+            renderASCII();
+
+        };
+
+
+        $("brightness").oninput = () => {
+
+            $("brightnessValue").textContent =
+                $("brightness").value;
+
+            renderASCII();
+
+        };
+
+
+        $("contrast").oninput = () => {
+
+            $("contrastValue").textContent =
+                Number($("contrast").value).toFixed(2);
+
+            renderASCII();
+
+        };
+
+
+        $("sharpness").oninput = () => {
+
+            $("sharpnessValue").textContent =
+                $("sharpness").value;
+
+            renderASCII();
+
+        };
+
+
+        $("fontSize").oninput = () => {
+
+            $("fontValue").textContent =
+                $("fontSize").value + " px";
+
+            asciiOutput.style.fontSize =
+                $("fontSize").value + "px";
+
+        };
+
+
+        $("palette").onchange = () => {
+
+            $("customControl").style.display =
+                $("palette").value === "custom"
+                    ? "block"
+                    : "none";
+
+            renderASCII();
+
+        };
+
+
+        $("customChars").oninput = renderASCII;
+        $("colorMode").onchange = renderASCII;
+        $("invert").onchange = renderASCII;
+        $("colored").onchange = renderASCII;
+
+
+        /* =====================================
+           VIEW SWITCHING
+        ===================================== */
+
+        document.querySelectorAll(".tab").forEach(tab => {
+
+            tab.onclick = () => {
+
+                document.querySelectorAll(".tab").forEach(t => {
+                    t.classList.remove("active");
+                });
+
+                tab.classList.add("active");
+
+                currentView = tab.dataset.view;
+
+                updateView();
+
+            };
+
+        });
+
+
+        function updateView() {
+
+            const photoCard = $("photoCard");
+            const asciiCard = $("asciiCard");
+            const grid = $("previewGrid");
+
+            photoCard.style.display = "block";
+            asciiCard.style.display = "block";
+
+            grid.style.gridTemplateColumns = "1fr 1fr";
+
+            if (currentView === "ascii") {
+
+                photoCard.style.display = "none";
+
+                grid.style.gridTemplateColumns = "1fr";
+
+            }
+
+            if (currentView === "photo") {
+
+                asciiCard.style.display = "none";
+
+                grid.style.gridTemplateColumns = "1fr";
+
+            }
+
+        }
+
+
+        /* =====================================
+           COPY ASCII
+        ===================================== */
+
+        $("copyBtn").onclick = async () => {
+
+            if (!asciiText) {
+                alert("Upload a photo first.");
+                return;
+            }
+
+            try {
+
+                await navigator.clipboard.writeText(asciiText);
+
+                $("copyBtn").textContent = "Copied!";
+
+                setTimeout(() => {
+                    $("copyBtn").textContent = "Copy ASCII";
+                }, 1200);
+
+            } catch {
+
+                alert("Copy failed. Try running this page in Chrome.");
+
+            }
+
+        };
+
+
+        /* =====================================
+           DOWNLOAD TXT
+        ===================================== */
+
+        $("txtBtn").onclick = () => {
+
+            if (!asciiText) {
+                alert("Upload a photo first.");
+                return;
+            }
+
+            const blob = new Blob(
+                [asciiText],
+                { type: "text/plain;charset=utf-8" }
+            );
+
+            downloadFile(blob, "ascii-art.txt");
+
+        };
+
+
+        /* =====================================
+           DOWNLOAD PNG
+        ===================================== */
+
+        $("pngBtn").onclick = () => {
+
+            if (!colorData.length) {
+                alert("Upload a photo first.");
+                return;
+            }
+
+            const lines = asciiText.split("\n");
+
+            const fontSize = Number($("fontSize").value);
+
+            const charWidth = fontSize * 0.62;
+            const lineHeight = fontSize * 1.15;
+
+            const width = Math.ceil(
+                lines[0].length * charWidth
+            );
+
+            const height = Math.ceil(
+                lines.length * lineHeight
+            );
+
+            const canvas = document.createElement("canvas");
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#050505";
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.font = `${fontSize}px monospace`;
+            ctx.textBaseline = "top";
+
+            const mode = $("colorMode").value;
+            const colored = $("colored").checked;
+
+            let pos = 0;
+
+            for (let y = 0; y < lines.length; y++) {
+
+                for (let x = 0; x < lines[y].length; x++) {
+
+                    const item = colorData[pos];
+
+                    if (item && item.character !== " ") {
+
+                        if (mode === "original" && colored) {
+
+                            ctx.fillStyle =
+                                `rgb(${item.r},${item.g},${item.b})`;
+
+                        } else if (mode === "green") {
+
+                            ctx.fillStyle = "#69f0a9";
+
+                        } else {
+
+                            ctx.fillStyle = "#e7e7e7";
+
+                        }
+
+                        ctx.fillText(
+                            item.character,
+                            x * charWidth,
+                            y * lineHeight
+                        );
+
+                    }
+
+                    pos++;
+
+                }
+
+            }
+
+            canvas.toBlob(blob => {
+
+                if (blob) {
+                    downloadFile(blob, "ascii-art.png");
+                }
+
+            }, "image/png");
+
+        };
+
+
+        /* =====================================
+           DOWNLOAD HELPER
+        ===================================== */
+
+        function downloadFile(blob, filename) {
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = filename;
+
+            link.click();
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        }
+
+
+        /* =====================================
+           RESET
+        ===================================== */
+
+        $("resetBtn").onclick = () => {
+
+            currentImage = null;
+            currentFile = null;
+            asciiText = "";
+            colorData = [];
+
+            fileInput.value = "";
+
+            previewImage.src = "";
+            previewImage.style.display = "none";
+
+            photoEmpty.style.display = "flex";
+
+            $("fileName").textContent = "No photo selected";
+
+            $("fileInfo").textContent =
+                "Upload a photo to create your ASCII artwork.";
+
+            asciiOutput.innerHTML =
+                "Your ASCII artwork will appear here.";
+
+            asciiStage.classList.add("empty");
+
+            $("status").textContent = "Waiting for photo";
+
+        };
+
+
+        /* =====================================
+           INITIALIZATION
+        ===================================== */
+
+        $("widthValue").textContent = $("width").value;
+        $("brightnessValue").textContent = $("brightness").value;
+        $("contrastValue").textContent = Number($("contrast").value).toFixed(2);
+        $("sharpnessValue").textContent = $("sharpness").value;
+        $("fontValue").textContent = $("fontSize").value + " px";
+
+        updateView();
+
+    </script>
+
+</body>
+
+</html>
